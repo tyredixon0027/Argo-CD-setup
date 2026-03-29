@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: namespace-config
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: iam-platform
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: iam-platform
+  source:
+    repoURL: https://github.com/tyredixon0027/argocd-iam-gitops.git
+    targetRevision: main
+    path: namespaces
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - Validate=true
+      - ServerSideApply=true
+    retry:
+      limit: 3
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 2m

@@ -1,0 +1,79 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: iam-admins-identity
+  namespace: identity
+  labels:
+    managed-by: argocd-iam-gitops
+subjects:
+  - kind: Group
+    name: iam-admins
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: iam-platform-admin
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: iam-developers-dev
+  namespace: iam-dev
+  labels:
+    managed-by: argocd-iam-gitops
+subjects:
+  - kind: Group
+    name: iam-developers
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: iam-platform-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: iam-developers-staging-readonly
+  namespace: iam-staging
+  labels:
+    managed-by: argocd-iam-gitops
+subjects:
+  - kind: Group
+    name: iam-developers
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: iam-platform-auditor
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: iam-auditors-identity
+  namespace: identity
+  labels:
+    managed-by: argocd-iam-gitops
+subjects:
+  - kind: Group
+    name: iam-auditors
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: iam-platform-auditor
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: iam-auditors-prod
+  namespace: iam-prod
+  labels:
+    managed-by: argocd-iam-gitops
+subjects:
+  - kind: Group
+    name: iam-auditors
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: iam-platform-auditor
+  apiGroup: rbac.authorization.k8s.io

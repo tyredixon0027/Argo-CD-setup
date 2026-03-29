@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: identity
+  labels:
+    purpose: identity-provider
+    environment: production
+    iam-zone: restricted
+    managed-by: argocd-iam-gitops
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iam-dev
+  labels:
+    purpose: iam-development
+    environment: dev
+    iam-zone: open
+    managed-by: argocd-iam-gitops
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iam-staging
+  labels:
+    purpose: iam-staging
+    environment: staging
+    iam-zone: semi-restricted
+    managed-by: argocd-iam-gitops
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iam-prod
+  labels:
+    purpose: iam-production
+    environment: prod
+    iam-zone: restricted
+    managed-by: argocd-iam-gitops

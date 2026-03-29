@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-rbac-cm
+    managed-by: argocd-iam-gitops
+data:
+  policy.default: role:readonly
+  policy.csv: |
+    p, role:iam-admin, applications,  *,      */*, allow
+    p, role:iam-admin, clusters,      *,      *,   allow
+    p, role:iam-admin, repositories,  *,      *,   allow
+    p, role:iam-admin, projects,      *,      *,   allow
+    p, role:iam-admin, accounts,      *,      *,   allow
+    p, role:iam-admin, logs,          get,    */*, allow
+    p, role:iam-admin, exec,          create, */*, allow
+    p, role:iam-developer, applications, get,    */*, allow
+    p, role:iam-developer, applications, sync,   */*, allow
+    p, role:iam-developer, logs,         get,    */*, allow
+    p, role:iam-developer, repositories, get,    *,   allow
+    p, role:readonly, applications,  get, */*, allow
+    p, role:readonly, clusters,      get, *,   allow
+    p, role:readonly, repositories,  get, *,   allow
+    p, role:readonly, projects,      get, *,   allow
+    p, role:readonly, logs,          get, */*, allow
+    g, iam-admins,     role:iam-admin
+    g, iam-developers, role:iam-developer
+    g, iam-auditors,   role:readonly

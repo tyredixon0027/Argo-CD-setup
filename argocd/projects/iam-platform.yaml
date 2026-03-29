@@ -1,0 +1,85 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: iam-platform
+  namespace: argocd
+  labels:
+    managed-by: argocd-iam-gitops
+spec:
+  description: "IAM platform — GitOps-managed RBAC, namespace isolation, and identity workloads"
+
+  sourceRepos:
+    - "https://github.com/tyredixon0027/argocd-iam-gitops.git"
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: identity
+    - server: https://kubernetes.default.svc
+      namespace: iam-dev
+    - server: https://kubernetes.default.svc
+      namespace: iam-staging
+    - server: https://kubernetes.default.svc
+      namespace: iam-prod
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRole
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRoleBinding
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ServiceAccount
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Secret
+    - group: "rbac.authorization.k8s.io"
+      kind: Role
+    - group: "rbac.authorization.k8s.io"
+      kind: RoleBinding
+    - group: "networking.k8s.io"
+      kind: NetworkPolicy
+    - group: "apps"
+      kind: Deployment
+    - group: ""
+      kind: Service
+
+  roles:
+    - name: iam-admin
+      description: Full control over iam-platform applications
+      policies:
+        - p, proj:iam-platform:iam-admin, applications, *, iam-platform/*, allow
+      groups:
+        - iam-admins
+
+    - name: iam-developer
+      description: Sync-only access
+      policies:
+        - p, proj:iam-platform:iam-developer, applications, get, iam-platform/*, allow
+        - p, proj:iam-platform:iam-developer, applications, sync, iam-platform/*, allow
+      groups:
+        - iam-developers
+
+    - name: readonly
+      description: View-only for auditors
+      policies:
+        - p, proj:iam-platform:readonly, applications, get, iam-platform/*, allow
+      groups:
+        - iam-auditors
+
+  syncWindows:
+    - kind: allow
+      schedule: "0 9 * * 1-5"
+      duration: 8h
+      applications:
+        - "*"
+      namespaces:
+        - iam-prod
+      clusters:
+        - https://kubernetes.default.svc
+      manualSync: true
