@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # argocd-iam-gitops
 
 > GitOps-driven Identity & Access Management using ArgoCD — enforcing RBAC policies, namespace isolation, and access control changes through Git as the single source of truth.
@@ -61,3 +62,7 @@ kubectl port-forward svc/argo-argocd-server -n argocd 8080:443
 ## Author
 
 Tyre Dixon Jr · [linkedin.com/in/Tyredixonjr](https://linkedin.com/in/Tyredixonjr) · [github.com/tyredixon0027](https://github.com/tyredixon0027)
+=======
+# kubernetes-coredns-lab
+# kubernetes-coredns-lab
+>>>>>>> 053e6033942a1eb3e44bfd631417780f26719582
